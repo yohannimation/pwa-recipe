@@ -9,8 +9,6 @@ export default async function RecipeAdd() {
 
   return (
     <>
-      <h1>Form to add a recipe</h1>
-
       <RecipeForm categories={categories} />
     </>
   )
