@@ -5,8 +5,9 @@ import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
 
-import { useAuth } from '@/providers/auth-provider'
 import { useRedirectToLogin } from '@/lib/usePathname'
+
+import { useAuth } from '@/providers/auth-provider'
 
 function RecipeCardLikeButton() {
   const { user, isLoading } = useAuth()

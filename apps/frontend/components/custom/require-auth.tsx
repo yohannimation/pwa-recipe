@@ -2,8 +2,9 @@
 
 import { useEffect } from 'react'
 
-import { useAuth } from '@/providers/auth-provider'
 import { useRedirectToLogin } from '@/lib/usePathname'
+
+import { useAuth } from '@/providers/auth-provider'
 
 export function RequireAuth({ role, children }: { role?: string; children: React.ReactNode }) {
   const { user, isLoading } = useAuth()
