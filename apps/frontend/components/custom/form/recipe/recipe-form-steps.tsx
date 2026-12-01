@@ -23,9 +23,7 @@ function RecipeFormSteps({ control }: RecipeFormStepsProps) {
   const arrayError = errors.steps?.root?.message ?? errors.steps?.message
 
   return (
-    <div>
-      <p className="mb-2 text-lg">Étapes de préparation</p>
-
+    <>
       <FieldGroup className="flex flex-col gap-3">
         {fields.map((field, index) => (
           <div key={field.id} className="flex min-h-27.5 gap-3">
@@ -100,7 +98,7 @@ function RecipeFormSteps({ control }: RecipeFormStepsProps) {
           Ajouter une étape
         </Button>
       </FieldGroup>
-    </div>
+    </>
   )
 }
 

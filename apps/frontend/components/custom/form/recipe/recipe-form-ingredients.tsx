@@ -30,9 +30,7 @@ function RecipeFormIngredients({ control }: RecipeFormIngredientsProps) {
   const arrayError = errors.ingredients?.root?.message ?? errors.ingredients?.message
 
   return (
-    <div>
-      <p className="mb-2 text-lg">Ingrédients</p>
-
+    <>
       <div className="grid grid-cols-3 gap-3">
         {fields.length === 0 ? (
           <Item variant="muted" className="col-span-3">
@@ -63,7 +61,7 @@ function RecipeFormIngredients({ control }: RecipeFormIngredientsProps) {
       </div>
 
       {arrayError && <FieldError>{arrayError}</FieldError>}
-    </div>
+    </>
   )
 }
 

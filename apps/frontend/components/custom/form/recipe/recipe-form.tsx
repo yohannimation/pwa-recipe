@@ -8,7 +8,7 @@ import * as yup from 'yup'
 import { RecipeFormPrimary } from '@/components/custom/form/recipe/recipe-form-primary'
 import { RecipeFormSteps } from '@/components/custom/form/recipe/recipe-form-steps'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { FieldError } from '@/components/ui/field'
 import { Spinner } from '@/components/ui/spinner'
 
@@ -147,6 +147,8 @@ function RecipeForm({ edit, recipe, categories }: RecipeFormProps) {
     }
   }
 
+  const headingStyle = 'font-heading text-xl leading-snug font-semibold pb-2'
+
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}
@@ -154,15 +156,21 @@ function RecipeForm({ edit, recipe, categories }: RecipeFormProps) {
       noValidate
     >
       <Card className="w-full max-w-[800px] md:w-[80%] lg:w-[75%]">
-        <CardHeader>
-          <CardTitle>
-            {edit ? `Modification de recette : ${recipe.name}` : 'Ajouter une recette'}
-          </CardTitle>
-        </CardHeader>
         <CardContent className="flex flex-col gap-5">
-          <RecipeFormPrimary categories={categories} control={form.control} />
-          <RecipeFormIngredients control={form.control} />
-          <RecipeFormSteps control={form.control} />
+          <div>
+            <p className={headingStyle}>
+              {edit ? `Modification : ${recipe.name}` : 'Ajouter une recette'}
+            </p>
+            <RecipeFormPrimary categories={categories} control={form.control} />
+          </div>
+          <div>
+            <p className={headingStyle}>Ingrédients</p>
+            <RecipeFormIngredients control={form.control} />
+          </div>
+          <div>
+            <p className={headingStyle}>Étapes de préparation</p>
+            <RecipeFormSteps control={form.control} />
+          </div>
 
           {form.formState.errors.root && (
             <FieldError>{form.formState.errors.root.message}</FieldError>
