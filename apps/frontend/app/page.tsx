@@ -27,7 +27,7 @@ export default async function Home({ searchParams }: HomeProps) {
 
   return (
     <>
-      <div className='sticky top-35 z-10 bg-primary after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:z-1 after:h-4 after:bg-gradient-to-b after:from-primary after:from-40% after:to-transparent after:content-[""] md:top-30 after:md:h-8'>
+      <div className='sticky top-35 z-21 bg-primary after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:z-1 after:h-4 after:bg-gradient-to-b after:from-primary after:from-40% after:to-transparent after:content-[""] md:top-30 after:md:h-8'>
         <FilterBar categories={categories} filters={filters} />
       </div>
       <div className="px-2.5 py-4 md:px-5 md:py-8 lg:px-7.5">
