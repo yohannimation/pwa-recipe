@@ -5,6 +5,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 import * as yup from 'yup'
 
+import { PasswordField } from '@/components/custom/fields/password-field'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { FieldError, FieldGroup } from '@/components/ui/field'
@@ -13,8 +14,6 @@ import { Spinner } from '@/components/ui/spinner'
 import { api } from '@/lib/api/client'
 
 import { UserInterface } from '@/types/users'
-
-import { PasswordField } from '@/components/custom/fields/password-field'
 
 const passwordSchema = yup.object({
   password: yup

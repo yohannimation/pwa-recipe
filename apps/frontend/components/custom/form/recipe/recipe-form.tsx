@@ -2,12 +2,10 @@
 
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useRouter } from 'next/navigation'
-import { Controller, useForm } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import * as yup from 'yup'
 
-import { FileField } from '@/components/custom/fields/file-field'
-import { NumberField } from '@/components/custom/fields/number-field'
-import { TextField } from '@/components/custom/fields/text-field'
+import { RecipeFormPrimary } from '@/components/custom/form/recipe/recipe-form-primary'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { FieldError, FieldGroup } from '@/components/ui/field'
@@ -17,8 +15,6 @@ import { api } from '@/lib/api/client'
 
 import { CategoryInterface } from '@/types/categories'
 import { RecipeInterface } from '@/types/recipes'
-
-import { ComboboxField } from '../../fields/combobox-field'
 
 const MAX_SIZE = 2 * 1024 * 1024
 const positiveInt = (label: string) =>
@@ -51,7 +47,7 @@ const recipeSchema = yup.object({
   categoryIds: yup.array().of(yup.number().integer().required()).optional(),
 })
 
-type RecipeFormValues = yup.InferType<typeof recipeSchema>
+export type RecipeFormValues = yup.InferType<typeof recipeSchema>
 type RecipeFormProps =
   | {
       edit: true
@@ -77,14 +73,6 @@ function RecipeForm({ edit, recipe, categories }: RecipeFormProps) {
       categoryIds: edit ? [] : [],
     },
   })
-
-  const categoriesOptions = categories.map((category) => ({
-    value: category.name, // en-tête du groupe
-    items: category.children.map((childCategory) => ({
-      value: String(childCategory.id), // Selectable value
-      label: childCategory.name,
-    })),
-  }))
 
   async function onSubmit(values: RecipeFormValues) {
     const { image, ...recipeData } = values
@@ -128,116 +116,7 @@ function RecipeForm({ edit, recipe, categories }: RecipeFormProps) {
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <FieldGroup className="grid grid-cols-1 grid-rows-1 gap-3 sm:grid-cols-6">
-            <Controller
-              control={form.control}
-              name="name"
-              render={({ field, fieldState }) => (
-                <TextField
-                  ref={field.ref}
-                  name={field.name}
-                  value={field.value}
-                  onBlur={field.onBlur}
-                  onValueChange={field.onChange}
-                  label="Nom"
-                  type="text"
-                  placeholder="Crêpes"
-                  error={fieldState.error?.message}
-                  className="sm:col-span-3"
-                />
-              )}
-            />
-
-            <Controller
-              control={form.control}
-              name="image"
-              render={({ field, fieldState }) => (
-                <FileField
-                  ref={field.ref}
-                  name={field.name}
-                  value={field.value ?? null}
-                  onBlur={field.onBlur}
-                  onValueChange={field.onChange}
-                  label="Photo de la recette"
-                  accept="image/*"
-                  error={fieldState.error?.message}
-                  className="row-span-2 sm:col-span-3"
-                />
-              )}
-            />
-
-            <Controller
-              control={form.control}
-              name="categoryIds"
-              render={({ field, fieldState }) => (
-                <ComboboxField
-                  name={field.name}
-                  value={(field.value ?? []).map(String)}
-                  multiple
-                  groups={categoriesOptions}
-                  onValueChange={(values) => field.onChange(values.map(Number))}
-                  label="Catégories"
-                  placeholder="Rechercher une catégorie"
-                  error={fieldState.error?.message}
-                  className="sm:col-span-3"
-                />
-              )}
-            />
-
-            <Controller
-              control={form.control}
-              name="preparationTime"
-              render={({ field, fieldState }) => (
-                <NumberField
-                  ref={field.ref}
-                  name={field.name}
-                  value={field.value}
-                  onBlur={field.onBlur}
-                  onValueChange={field.onChange}
-                  label="Temps de préparation"
-                  placeholder="5"
-                  error={fieldState.error?.message}
-                  className="sm:col-span-2"
-                />
-              )}
-            />
-
-            <Controller
-              control={form.control}
-              name="cookTime"
-              render={({ field, fieldState }) => (
-                <NumberField
-                  ref={field.ref}
-                  name={field.name}
-                  value={field.value}
-                  onBlur={field.onBlur}
-                  onValueChange={field.onChange}
-                  label="Temps de cuisson"
-                  placeholder="25"
-                  error={fieldState.error?.message}
-                  className="sm:col-span-2"
-                />
-              )}
-            />
-
-            <Controller
-              control={form.control}
-              name="numberPeople"
-              render={({ field, fieldState }) => (
-                <NumberField
-                  ref={field.ref}
-                  name={field.name}
-                  value={field.value}
-                  onBlur={field.onBlur}
-                  onValueChange={field.onChange}
-                  label="Nombre de personne"
-                  placeholder="8"
-                  error={fieldState.error?.message}
-                  className="sm:col-span-2"
-                />
-              )}
-            />
-          </FieldGroup>
+          <RecipeFormPrimary categories={categories} control={form.control} />
 
           <FieldGroup>{/* Ingredients */}</FieldGroup>
 
