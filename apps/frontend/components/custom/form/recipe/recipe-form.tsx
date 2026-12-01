@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form'
 import * as yup from 'yup'
 
 import { RecipeFormPrimary } from '@/components/custom/form/recipe/recipe-form-primary'
+import { RecipeFormSteps } from '@/components/custom/form/recipe/recipe-form-steps'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { FieldError, FieldGroup } from '@/components/ui/field'
@@ -16,7 +17,8 @@ import { api } from '@/lib/api/client'
 import { CategoryInterface } from '@/types/categories'
 import { RecipeInterface } from '@/types/recipes'
 
-const MAX_SIZE = 2 * 1024 * 1024
+const MAX_IMAGE_SIZE = 2 * 1024 * 1024
+const STEP_DESCRIPTION_MAX = 8192
 const positiveInt = (label: string) =>
   yup
     .number()
@@ -24,6 +26,14 @@ const positiveInt = (label: string) =>
     .integer(`${label} doit être un nombre entier`)
     .min(0, `${label} ne peut pas être négatif`)
     .required(`${label} est requis`)
+
+const stepSchema = yup.object({
+  description: yup
+    .string()
+    .trim()
+    .required("La description de l'étape est requise")
+    .max(STEP_DESCRIPTION_MAX, 'La description ne doit pas dépasser 8192 caractères'),
+})
 
 const recipeSchema = yup.object({
   name: yup.string().trim().required('Le nom est requis'),
@@ -39,12 +49,13 @@ const recipeSchema = yup.object({
     .test(
       'fileSize',
       "L'image ne doit pas dépasser 5 Mo",
-      (file) => !file || file.size <= MAX_SIZE
+      (file) => !file || file.size <= MAX_IMAGE_SIZE
     ),
-  preparationTime: positiveInt('Le temps de préparation'),
+  preparationTime: positiveInt('Le temps de préparation').min(1, 'Il faut au moins 1 minute'),
   cookTime: positiveInt('Le temps de cuisson'),
   numberPeople: positiveInt('Le nombre de personnes').min(1, 'Il faut au moins 1 personne'),
   categoryIds: yup.array().of(yup.number().integer().required()).optional(),
+  steps: yup.array().of(stepSchema).min(1, 'Il faut au moins une étape').required(),
 })
 
 export type RecipeFormValues = yup.InferType<typeof recipeSchema>
@@ -71,11 +82,21 @@ function RecipeForm({ edit, recipe, categories }: RecipeFormProps) {
       cookTime: edit ? recipe.cookTime : 25,
       numberPeople: edit ? recipe.numberPeople : 4,
       categoryIds: edit ? [] : [],
+      steps: edit
+        ? [...recipe.steps]
+            .sort((a, b) => a.stepNumber - b.stepNumber)
+            .map((step) => ({ description: step.description }))
+        : [{ description: '' }],
     },
   })
 
   async function onSubmit(values: RecipeFormValues) {
-    const { image, ...recipeData } = values
+    const { image, steps, ...recipeData } = values
+
+    const stepsData = steps.map((step, index) => ({
+      stepNumber: index + 1,
+      description: step.description,
+    }))
 
     try {
       if (edit) {
@@ -83,7 +104,7 @@ function RecipeForm({ edit, recipe, categories }: RecipeFormProps) {
       } else {
         const created = await api<RecipeInterface>('/recipes', {
           method: 'POST',
-          body: recipeData,
+          body: { ...recipeData, steps: stepsData },
         })
 
         if (image instanceof File) {
@@ -120,7 +141,7 @@ function RecipeForm({ edit, recipe, categories }: RecipeFormProps) {
 
           <FieldGroup>{/* Ingredients */}</FieldGroup>
 
-          <FieldGroup>{/* Steps */}</FieldGroup>
+          <RecipeFormSteps control={form.control} />
 
           {form.formState.errors.root && (
             <FieldError>{form.formState.errors.root.message}</FieldError>

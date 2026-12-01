@@ -30,6 +30,7 @@ function TextareaField({
   value,
   defaultValue,
   onValueChange,
+  className,
   ...props
 }: TextareaFieldProps) {
   const generatedId = useId()
@@ -48,7 +49,7 @@ function TextareaField({
   const counterVisible = showCount && maxLength !== undefined
 
   return (
-    <Field data-invalid={hasError} data-disabled={disabled}>
+    <Field data-invalid={hasError} data-disabled={disabled} className={className}>
       <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
 
       <InputGroup>

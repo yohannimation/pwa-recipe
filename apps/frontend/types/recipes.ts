@@ -1,5 +1,6 @@
 import { CategoryInterface } from '@/types/categories'
 import { SortInterface } from '@/types/sort'
+import { StepInterface } from '@/types/steps'
 import { UserInterface } from '@/types/users'
 
 export type RecipeInterface = {
@@ -10,7 +11,7 @@ export type RecipeInterface = {
   cookTime: number
   numberPeople: number
   categories: CategoryInterface[]
-  steps: undefined
+  steps: StepInterface[]
   ingredients: undefined
   user: UserInterface
   createdAt: string
