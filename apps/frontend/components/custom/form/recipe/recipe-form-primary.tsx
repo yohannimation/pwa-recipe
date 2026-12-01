@@ -2,7 +2,6 @@
 
 import { Control, Controller } from 'react-hook-form'
 
-import { ComboboxField } from '@/components/custom/fields/combobox-field'
 import { FileField } from '@/components/custom/fields/file-field'
 import { NumberField } from '@/components/custom/fields/number-field'
 import { TextField } from '@/components/custom/fields/text-field'
@@ -10,6 +9,7 @@ import { FieldGroup } from '@/components/ui/field'
 
 import { CategoryInterface } from '@/types/categories'
 
+import { ComboboxField } from '@/components/custom/fields/combobox-field'
 import type { RecipeFormValues } from './recipe-form'
 
 type RecipeFormPrimaryProps = {

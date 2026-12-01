@@ -12,8 +12,6 @@ import {
   InputGroupInput,
 } from '@/components/ui/input-group'
 
-import { cn } from '@/lib/utils'
-
 type NumberFieldProps = Omit<
   React.ComponentProps<typeof InputGroupInput>,
   'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'

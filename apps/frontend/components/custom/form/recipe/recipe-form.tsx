@@ -9,13 +9,14 @@ import { RecipeFormPrimary } from '@/components/custom/form/recipe/recipe-form-p
 import { RecipeFormSteps } from '@/components/custom/form/recipe/recipe-form-steps'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { FieldError, FieldGroup } from '@/components/ui/field'
+import { FieldError } from '@/components/ui/field'
 import { Spinner } from '@/components/ui/spinner'
 
 import { api } from '@/lib/api/client'
 
 import { CategoryInterface } from '@/types/categories'
 import { RecipeInterface } from '@/types/recipes'
+import { RecipeFormIngredients } from './recipe-form-ingredients'
 
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024
 const STEP_DESCRIPTION_MAX = 8192
@@ -27,6 +28,13 @@ const positiveInt = (label: string) =>
     .min(0, `${label} ne peut pas être négatif`)
     .required(`${label} est requis`)
 
+const ingredientSchema = yup.object({
+  name: yup.string().trim().required("Le nom de l'ingrédient est requis"),
+  quantity: yup.string().trim().required('La quantité est requise'),
+  unit: yup.string().trim().required("L'unité est requise"),
+  idApi: yup.string().nullable().optional(),
+  imgUrl: yup.string().url().nullable().optional(),
+})
 const stepSchema = yup.object({
   description: yup
     .string()
@@ -55,6 +63,7 @@ const recipeSchema = yup.object({
   cookTime: positiveInt('Le temps de cuisson'),
   numberPeople: positiveInt('Le nombre de personnes').min(1, 'Il faut au moins 1 personne'),
   categoryIds: yup.array().of(yup.number().integer().required()).optional(),
+  ingredients: yup.array().of(ingredientSchema).min(1, 'Il faut au moins un ingrédient').required(),
   steps: yup.array().of(stepSchema).min(1, 'Il faut au moins une étape').required(),
 })
 
@@ -82,6 +91,20 @@ function RecipeForm({ edit, recipe, categories }: RecipeFormProps) {
       cookTime: edit ? recipe.cookTime : 25,
       numberPeople: edit ? recipe.numberPeople : 4,
       categoryIds: edit ? [] : [],
+      ingredients: edit
+        ? recipe.ingredients.map(({ name, quantity, unit, idApi, imgUrl }) => ({
+            name,
+            quantity,
+            unit,
+            idApi: idApi ?? null,
+            imgUrl: imgUrl ?? null,
+          }))
+        : [
+            { name: '', quantity: '', unit: '', idApi: null, imgUrl: null },
+            { name: '', quantity: '', unit: '', idApi: null, imgUrl: null },
+            { name: '', quantity: '', unit: '', idApi: null, imgUrl: null },
+            { name: '', quantity: '', unit: '', idApi: null, imgUrl: null },
+          ],
       steps: edit
         ? [...recipe.steps]
             .sort((a, b) => a.stepNumber - b.stepNumber)
@@ -136,11 +159,9 @@ function RecipeForm({ edit, recipe, categories }: RecipeFormProps) {
             {edit ? `Modification de recette : ${recipe.name}` : 'Ajouter une recette'}
           </CardTitle>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4">
+        <CardContent className="flex flex-col gap-5">
           <RecipeFormPrimary categories={categories} control={form.control} />
-
-          <FieldGroup>{/* Ingredients */}</FieldGroup>
-
+          <RecipeFormIngredients control={form.control} />
           <RecipeFormSteps control={form.control} />
 
           {form.formState.errors.root && (

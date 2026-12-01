@@ -24,6 +24,7 @@ type SelectFieldProps = Omit<React.ComponentProps<typeof Select>, 'children'> & 
   error?: string | { message: string }[]
   description?: string
   id?: string
+  className?: string
   onValueChange?: (value: string) => void
 }
 
@@ -45,7 +46,7 @@ function SelectField({
   const hasError = Array.isArray(error) ? error.length > 0 : !!error
 
   return (
-    <Field data-invalid={hasError} data-disabled={disabled}>
+    <Field data-invalid={hasError} data-disabled={disabled} className={className}>
       {label && <FieldLabel htmlFor={triggerId}>{label}</FieldLabel>}
 
       <Select

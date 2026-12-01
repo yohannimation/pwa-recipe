@@ -1,0 +1,26 @@
+[
+  {
+    "label": "g",
+    "value": "gramme"
+  },
+  {
+    "label": "Kg",
+    "value": "kilogramme"
+  },
+  {
+    "label": "mL",
+    "value": "mililitre"
+  },
+  {
+    "label": "Litre",
+    "value": "litre"
+  },
+  {
+    "label": "Pincée",
+    "value": "pincee"
+  },
+  {
+    "label": "Pièce",
+    "value": "piece"
+  }
+]
