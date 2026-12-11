@@ -30,7 +30,7 @@ const positiveInt = (label: string) =>
 
 const ingredientSchema = yup.object({
   name: yup.string().trim().required("Le nom de l'ingrédient est requis"),
-  quantity: yup.string().trim().required('La quantité est requise'),
+  quantity: positiveInt('La quantité').min(1, 'Il faut au moins une quantité de 1'),
   unit: yup.string().trim().required("L'unité est requise"),
   idApi: yup.string().nullable().optional(),
   imgUrl: yup.string().url().nullable().optional(),
@@ -147,7 +147,7 @@ function RecipeForm({ edit, recipe, categories }: RecipeFormProps) {
     }
   }
 
-  const headingStyle = 'font-heading text-xl leading-snug font-semibold pb-2'
+  const headingStyle = 'font-heading text-xl leading-snug font-semibold mb-2'
 
   return (
     <form

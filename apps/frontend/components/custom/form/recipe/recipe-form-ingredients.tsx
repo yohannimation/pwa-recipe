@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/item'
 import Image from 'next/image'
 import { FieldError } from '@/components/ui/field'
+import { IngredientForm } from '@/components/custom/form/recipe/ingredient-form'
 
 type RecipeFormIngredientsProps = {
   control: Control<RecipeFormValues>
@@ -61,6 +62,8 @@ function RecipeFormIngredients({ control }: RecipeFormIngredientsProps) {
       </div>
 
       {arrayError && <FieldError>{arrayError}</FieldError>}
+
+      {/* <IngredientForm recipeControl={control} /> */}
     </>
   )
 }
